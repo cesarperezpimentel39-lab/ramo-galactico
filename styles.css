@@ -1,0 +1,1257 @@
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: #050014;
+    color: white;
+}
+
+.universo {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(ellipse at 50% 50%, #32105e, transparent 55%),
+        radial-gradient(ellipse at 20% 30%, #111d62, transparent 45%),
+        radial-gradient(ellipse at 80% 70%, #70165f, transparent 45%),
+        #050014;
+}
+
+/* =================================
+   GALAXIA ANIMADA
+================================= */
+
+.galaxia {
+    position: absolute;
+    width: 150vmax;
+    height: 150vmax;
+    border-radius: 50%;
+
+    background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 12deg,
+        rgba(155, 90, 255, .16) 15deg,
+        rgba(255, 80, 180, .2) 20deg,
+        transparent 27deg 40deg
+    );
+
+    filter: blur(45px);
+    opacity: .8;
+    animation: girarGalaxia 100s linear infinite;
+    pointer-events: none;
+}
+
+.galaxia::before {
+    content: "";
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 100, 210, .35),
+        rgba(100, 50, 220, .2),
+        transparent 70%
+    );
+
+    filter: blur(35px);
+}
+
+@keyframes girarGalaxia {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* =================================
+   ESTRELLAS
+================================= */
+
+.estrella {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 5px white,
+        0 0 10px #bca6ff,
+        0 0 18px #e8aaff;
+
+    animation: brillar 3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes brillar {
+    from {
+        opacity: .2;
+        transform: scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* =================================
+   ESCENA Y MENSAJE
+================================= */
+
+.escena {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(25px, 5vw, 42px);
+    color: #ffd9f5;
+    text-shadow: 0 0 15px #ff4bc8;
+    margin-bottom: 20px;
+}
+
+.mensaje {
+    max-width: 550px;
+    margin: 12px auto 0;
+    color: #ffe1f5;
+    font-size: clamp(17px, 3vw, 23px);
+    line-height: 1.6;
+    text-shadow: 0 0 12px #ff4bc8;
+}
+
+/* =================================
+   RAMO COMPLETO
+================================= */
+
+.ramo {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 0 auto;
+
+    animation: flotarRamo 4s ease-in-out infinite;
+}
+
+@keyframes flotarRamo {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* =================================
+   ROSAS
+================================= */
+
+.rosa {
+    position: absolute;
+    width: 90px;
+    height: 300px;
+
+    transform: scale(var(--escala));
+    transform-origin: top center;
+
+    z-index: 6;
+}
+
+.flor {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 90px;
+    height: 90px;
+
+    animation: moverFlor 5s ease-in-out infinite alternate;
+}
+
+/* PÉTALOS SUPERPUESTOS */
+
+.petalo {
+    position: absolute;
+    top: 17px;
+    left: 28px;
+
+    width: 35px;
+    height: 48px;
+
+    border-radius: 55% 55% 45% 45%;
+
+    background: radial-gradient(
+        ellipse at 35% 25%,
+        #ff8585 0%,
+        #f00025 38%,
+        #a00019 75%,
+        #51000e 100%
+    );
+
+    border: 1px solid rgba(255, 100, 120, .45);
+
+    box-shadow:
+        inset -4px -5px 8px rgba(70, 0, 10, .45),
+        0 0 5px rgba(255, 0, 50, .3);
+
+    transform-origin: 50% 85%;
+}
+
+/* Alternancia de tamaños y profundidad */
+
+.petalo:nth-child(odd) {
+    width: 34px;
+    height: 43px;
+}
+
+.petalo:nth-child(even) {
+    width: 39px;
+    height: 48px;
+}
+
+.petalo:nth-child(3n) {
+    background: radial-gradient(
+        ellipse at 35% 25%,
+        #ffaaaa,
+        #c90025 50%,
+        #680012
+    );
+}
+
+/* Centro de la rosa */
+
+.centro {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+
+    top: 32px;
+    left: 32px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff9b9b,
+        #e00029 50%,
+        #650014
+    );
+
+    border: 2px solid #a80020;
+
+    z-index: 4;
+
+    box-shadow: 0 0 12px rgba(255, 0, 50, .6);
+}
+
+@keyframes moverFlor {
+    from { rotate: -2deg; }
+    to { rotate: 2deg; }
+}
+
+/* =================================
+   TALLOS Y HOJAS
+   OCULTOS DETRÁS DEL ENVOLTORIO
+================================= */
+
+.tallo {
+    display: none;
+}
+
+.hojas {
+    display: none;
+}
+
+/* =================================
+   ENVOLTURA NEGRA
+================================= */
+
+.envoltura {
+    position: absolute;
+
+    width: 310px;
+    height: 155px;
+
+    left: 20px;
+    top: 175px;
+
+    background: linear-gradient(
+        110deg,
+        #080808,
+        #333333 35%,
+        #111111 65%,
+        #050505
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        72% 100%,
+        50% 78%,
+        28% 100%
+    );
+
+    filter: drop-shadow(0 0 10px #000);
+
+    z-index: 5;
+}
+
+/* Detalle dorado de la envoltura */
+
+.envoltura::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid rgba(212, 175, 55, .55);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        72% 100%,
+        50% 78%,
+        28% 100%
+    );
+}
+
+/* =================================
+   MOÑO ROJO
+================================= */
+
+.mono {
+    position: absolute;
+
+    width: 110px;
+    height: 90px;
+
+    left: 120px;
+    top: 255px;
+
+    z-index: 8;
+}
+
+.lazo {
+    position: absolute;
+
+    width: 48px;
+    height: 35px;
+
+    top: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #ff7777,
+        #e00020,
+        #850010
+    );
+
+    border: 2px solid #ff7777;
+}
+
+.lazo.izquierdo {
+    left: 0;
+    border-radius: 80% 20% 80% 20%;
+    transform: rotate(25deg);
+}
+
+.lazo.derecho {
+    right: 0;
+    border-radius: 20% 80% 20% 80%;
+    transform: rotate(-25deg);
+}
+
+.nudo {
+    position: absolute;
+
+    left: 43px;
+    top: 12px;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff9999,
+        #e00020,
+        #850010
+    );
+
+    z-index: 3;
+}
+
+.cola {
+    position: absolute;
+
+    top: 30px;
+
+    width: 20px;
+    height: 55px;
+
+    background: linear-gradient(
+        90deg,
+        #a00012,
+        #ff4545,
+        #a00012
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        50% 75%,
+        0 100%
+    );
+}
+
+.cola.izquierda {
+    left: 25px;
+    transform: rotate(15deg);
+}
+
+.cola.derecha {
+    right: 25px;
+    transform: rotate(-15deg);
+}
+
+/* =================================
+   ADAPTACIÓN A CELULARES
+================================= */
+
+@media (max-width: 500px) {
+    .ramo {
+        transform: scale(.85);
+        transform-origin: center top;
+        margin-bottom: -45px;
+    }
+
+    h1 {
+        margin-bottom: 5px;
+    }
+
+    .mensaje {
+        font-size: 17px;
+    }
+}
+
+/* =================================
+   NUEVAS ROSAS EN CAPAS
+================================= */
+
+.petalo {
+    transform-origin: 50% 85%;
+    transform: rotate(var(--giro)) translateY(calc(-1 * var(--radio)));
+}
+
+.petalo.capa-externa {
+    z-index: 1;
+    width: 36px;
+    height: 47px;
+    background: radial-gradient(
+        ellipse at 35% 20%,
+        #ff7777,
+        #d80025 55%,
+        #650010
+    );
+}
+
+.petalo.capa-media {
+    z-index: 2;
+    width: 31px;
+    height: 39px;
+    background: radial-gradient(
+        ellipse at 35% 20%,
+        #ff8888,
+        #e9002b 55%,
+        #850018
+    );
+}
+
+.petalo.capa-interna {
+    z-index: 3;
+    width: 25px;
+    height: 32px;
+    background: radial-gradient(
+        ellipse at 35% 20%,
+        #ffaaaa,
+        #e00027 60%,
+        #780014
+    );
+}
+
+.centro {
+    background:
+        repeating-conic-gradient(
+            #ff7777 0deg 45deg,
+            #a50020 50deg 90deg
+        );
+    border: 3px solid #a00020;
+    box-shadow:
+        inset 0 0 8px #650010,
+        0 0 10px #ff1744;
+}
+
+/* =================================
+   TALLOS UNIDOS
+================================= */
+
+.tallos-ramo {
+    position: absolute;
+    left: 0;
+    top: 210px;
+    width: 350px;
+    height: 130px;
+    z-index: 3;
+}
+
+.tallo-unido {
+    position: absolute;
+    top: 0;
+    left: calc(50% + var(--desplazamiento));
+    width: 5px;
+    height: 130px;
+
+    background: linear-gradient(
+        90deg,
+        #123e1a,
+        #64c45a,
+        #174b20
+    );
+
+    border-radius: 10px;
+    transform: rotate(calc(var(--desplazamiento) * 0.18));
+}
+
+/* =================================
+   HOJAS VERDES
+================================= */
+
+.hojas-ramo {
+    position: absolute;
+    top: 180px;
+    left: 0;
+    width: 350px;
+    height: 90px;
+    z-index: 4;
+}
+
+.hoja-ramo {
+    position: absolute;
+    top: 12px;
+
+    width: 45px;
+    height: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #9ae66b,
+        #238c36,
+        #0b461b
+    );
+
+    border-radius: 100% 0 100% 0;
+    transform: rotate(var(--giro-hoja));
+
+    box-shadow: 0 0 8px rgba(70, 255, 100, .25);
+}
+
+/* =================================
+   ENVOLTURA Y PROFUNDIDAD
+================================= */
+
+.envoltura {
+    z-index: 5;
+}
+
+.rosa {
+    z-index: 6;
+}
+
+.flor {
+    z-index: 6;
+}
+
+.mono {
+    z-index: 8;
+}
+/* 🌹 MEJORA DEL REALISMO DE LAS ROSAS */
+
+.rosa {
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.35));
+}
+
+.flor {
+    filter: drop-shadow(0 0 9px rgba(255, 0, 35, 0.35));
+}
+
+/* Pétalos curvados y superpuestos */
+.petalo {
+    position: absolute;
+    border-radius: 50% 50% 42% 42%;
+    transform-origin: 50% 85%;
+    box-shadow:
+        inset 3px 3px 5px rgba(255, 100, 100, 0.25),
+        inset -3px -4px 6px rgba(70, 0, 0, 0.35),
+        0 2px 4px rgba(40, 0, 0, 0.3);
+}
+
+.petalo.capa-externa {
+    background: radial-gradient(
+        ellipse at 35% 25%,
+        #ff5555,
+        #c90020 65%,
+        #690014
+    );
+}
+
+.petalo.capa-media {
+    background: radial-gradient(
+        ellipse at 35% 25%,
+        #ff7777,
+        #e00025 60%,
+        #850018
+    );
+}
+
+.petalo.capa-interna {
+    background: radial-gradient(
+        ellipse at 35% 25%,
+        #ff9999,
+        #d90025 60%,
+        #59000e
+    );
+}
+
+/* Centro profundo de la rosa */
+.centro {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ff7777,
+        #a80020 55%,
+        #43000d
+    );
+    border: 2px solid #8c0018;
+    box-shadow: inset 0 0 7px #39000a;
+}
+/* =================================
+   CENTRO ENROLLADO DE LAS ROSAS
+================================= */
+
+.centro {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #65000e,
+        #a00019 65%,
+        #450008
+    );
+    z-index: 10;
+    overflow: hidden;
+}
+
+.espiral-rosa {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: girar-espiral 18s linear infinite;
+}
+
+.petalo-centro {
+    position: absolute;
+    width: 14px;
+    height: 18px;
+    left: 50%;
+    top: 50%;
+    border-radius: 80% 20% 65% 35%;
+    background: linear-gradient(
+        135deg,
+        #ff7777,
+        #d00025 55%,
+        #68000e
+    );
+    border: 1px solid rgba(80, 0, 0, 0.45);
+    transform-origin: 50% 85%;
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--giro-centro))
+        translateY(calc(-1 * var(--radio-centro)));
+    box-shadow:
+        inset 2px 2px 3px rgba(255, 150, 150, 0.25),
+        2px 2px 4px rgba(30, 0, 0, 0.35);
+}
+
+@keyframes girar-espiral {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================
+   ANIMACIÓN DE ENTRADA
+================================= */
+
+/* El ramo aparece suavemente */
+.ramo {
+    animation:
+        aparecerRamo 2s ease-out both,
+        flotarRamo 5s ease-in-out 2s infinite;
+}
+
+/* Título */
+.escena h1 {
+    animation: aparecerTitulo 1.8s ease-out both;
+}
+
+/* Mensaje romántico */
+.mensaje {
+    opacity: 0;
+    animation: aparecerMensaje 2s ease-out 2s forwards;
+}
+
+/* Animaciones */
+@keyframes aparecerRamo {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.65);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes aparecerTitulo {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   PARTÍCULAS MÁGICAS
+================================= */
+
+.particula {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffd6e7;
+    box-shadow:
+        0 0 6px #ff8fc7,
+        0 0 12px #ff4fa3,
+        0 0 20px rgba(255, 100, 180, 0.7);
+
+    pointer-events: none;
+    opacity: 0;
+
+    animation: subirParticula 5s ease-in-out infinite;
+}
+
+@keyframes subirParticula {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.4);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-180px) scale(1.3);
+    }
+}
+
+/* =================================
+   BOTÓN DE LA SORPRESA
+================================= */
+
+#boton-sorpresa {
+    margin-top: 20px;
+    padding: 13px 28px;
+    border: 1px solid #ff8fae;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #b00035, #ff174d);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 30, 90, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#boton-sorpresa:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(255, 30, 90, 0.8);
+}
+
+/* SORPRESA OCULTA */
+
+.sorpresa {
+    display: none;
+    margin: 20px auto;
+    max-width: 350px;
+    color: white;
+    text-align: center;
+}
+
+.sorpresa.mostrar {
+    display: block;
+    animation: aparecerMensaje 1s ease both;
+}
+
+.corazon-grande {
+    font-size: 65px;
+    animation: latir 1s ease-in-out infinite;
+}
+
+.sorpresa h2 {
+    color: #ff8fae;
+    font-size: 22px;
+}
+
+.sorpresa p {
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+@keyframes latir {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* =================================
+   ANIMACIÓN DE CORAZONES
+================================= */
+
+.corazon-lluvia {
+    position: absolute;
+    bottom: -50px;
+    z-index: 20;
+    pointer-events: none;
+
+    animation-name: lluviaCorazones;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes lluviaCorazones {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.5);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) rotate(360deg) scale(1.3);
+    }
+}
+
+/* =================================
+   DESTELLOS DE LAS ROSAS
+================================= */
+
+.destello-rosa {
+    position: absolute;
+    z-index: 30;
+    pointer-events: none;
+    font-size: 22px;
+
+    animation: explotarDestello 1.2s ease-out forwards;
+}
+
+@keyframes explotarDestello {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                var(--direccion-x),
+                var(--direccion-y)
+            )
+            scale(1.5)
+            rotate(90deg);
+    }
+}
+
+/* =================================
+   MOVIMIENTO NATURAL DE LAS ROSAS
+================================= */
+
+.rosa {
+    transform-origin: 50% 85%;
+    animation: brisaRosa 4s ease-in-out infinite;
+}
+
+/* Cada rosa tendrá un ritmo diferente */
+
+.rosa:nth-of-type(2) {
+    animation-delay: -1s;
+}
+
+.rosa:nth-of-type(3) {
+    animation-delay: -2s;
+}
+
+.rosa:nth-of-type(4) {
+    animation-delay: -3s;
+}
+
+.rosa:nth-of-type(5) {
+    animation-delay: -1.5s;
+}
+
+.rosa:nth-of-type(6) {
+    animation-delay: -2.5s;
+}
+
+.rosa:nth-of-type(7) {
+    animation-delay: -0.5s;
+}
+
+.rosa:nth-of-type(8) {
+    animation-delay: -3.5s;
+}
+
+.rosa:nth-of-type(9) {
+    animation-delay: -1.8s;
+}
+
+@keyframes brisaRosa {
+
+    0%, 100% {
+        rotate: -2deg;
+    }
+
+    50% {
+        rotate: 2deg;
+    }
+}
+
+/* =================================
+   BRILLO MÁGICO DE LAS ROSAS
+================================= */
+
+.rosa {
+    filter:
+        drop-shadow(0 0 5px rgba(255, 20, 60, 0.35))
+        drop-shadow(0 0 12px rgba(255, 0, 50, 0.20));
+
+    transition: filter 0.5s ease;
+}
+
+/* Brillo más intenso al tocar una rosa */
+
+.rosa:hover {
+    filter:
+        drop-shadow(0 0 8px rgba(255, 40, 70, 0.8))
+        drop-shadow(0 0 20px rgba(255, 0, 50, 0.55));
+}
+
+/* =================================
+   ANIMACIÓN DE PÉTALOS
+================================= */
+
+.petalo-caida {
+    position: absolute;
+    top: -30px;
+    width: 13px;
+    height: 19px;
+
+    border-radius: 100% 0 100% 0;
+
+    background: linear-gradient(
+        135deg,
+        #ff526b,
+        #c00028 65%,
+        #650014
+    );
+
+    box-shadow: 0 0 8px rgba(255, 30, 70, 0.5);
+
+    pointer-events: none;
+    z-index: 15;
+
+    animation: caerPetalo linear forwards;
+}
+
+@keyframes caerPetalo {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(50vh) translateX(35px) rotate(360deg);
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(-35px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   PANTALLA DE BIENVENIDA
+================================= */
+
+.pantalla-inicio {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center,
+            #24102f 0%,
+            #10091d 55%,
+            #05030b 100%);
+
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.contenido-inicio {
+    max-width: 500px;
+    color: white;
+    animation: aparecerInicio 2s ease both;
+}
+
+.corazon-inicio {
+    font-size: 65px;
+    margin-bottom: 25px;
+    animation: latir 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #ff174d);
+}
+
+.contenido-inicio h1 {
+    color: #ffb6ca;
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.4;
+    text-shadow: 0 0 15px rgba(255, 80, 130, 0.5);
+}
+
+.contenido-inicio p {
+    color: #e8d5e8;
+    font-size: 17px;
+    margin: 20px 0 30px;
+}
+
+#abrir-universo {
+    padding: 15px 28px;
+    border: 1px solid #ff8fae;
+    border-radius: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #b00035,
+        #ff174d
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(255, 30, 90, 0.5);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#abrir-universo:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(255, 30, 90, 0.8);
+}
+
+@keyframes aparecerInicio {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DESAPARECER AL ABRIR EL UNIVERSO */
+
+.pantalla-inicio.ocultar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =================================
+   LUNA BRILLANTE
+================================= */
+
+.luna {
+    position: absolute;
+
+    top: 9%;
+    right: 12%;
+
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 35%,
+        #ffffff,
+        #fff5ce 45%,
+        #f5d98b 75%,
+        #d8b86b
+    );
+
+    box-shadow:
+        0 0 15px #fff4c2,
+        0 0 35px rgba(255, 235, 170, 0.8),
+        0 0 75px rgba(255, 220, 130, 0.5);
+
+    z-index: 1;
+
+    animation: brilloLuna 4s ease-in-out infinite;
+}
+
+@keyframes brilloLuna {
+
+    0%, 100% {
+        box-shadow:
+            0 0 15px #fff4c2,
+            0 0 35px rgba(255, 235, 170, 0.8),
+            0 0 75px rgba(255, 220, 130, 0.5);
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px #ffffff,
+            0 0 50px rgba(255, 235, 170, 1),
+            0 0 100px rgba(255, 220, 130, 0.8);
+    }
+}
+
+/* =================================
+   ESTRELLAS FUGACES
+================================= */
+
+.estrella-fugaz {
+    position: absolute;
+
+    width: 120px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0),
+        #ffffff,
+        #b9dfff
+    );
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #83caff;
+
+    transform: rotate(-35deg);
+    transform-origin: right center;
+
+    z-index: 2;
+    pointer-events: none;
+
+    animation: cruzarCielo 1.5s ease-out forwards;
+}
+
+@keyframes cruzarCielo {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(280px, 180px) rotate(-35deg);
+    }
+}
